@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Garden Portfolio — Music, Sound and Film</title>
+<meta name="claude:search" content="A portfolio styled as a green garden with swaying trees and falling leaves. Visitors scroll through music, audio and film works, and editors can add works with a picture and link.">
+<link href="https://fonts.googleapis.com/css2?family=Tinos:wght@400;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--sky:#dff1e4;--card:#f8fdf6;--ink:#163524;--soft:#46654f;--leaf:#2f7d46;--leaf2:#5aa84f;--on:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sky:#0f2219;--card:#183324;--ink:#e4f3e3;--soft:#a5c4a9;--leaf:#8fd07c;--leaf2:#3f8548;--on:#0f2219;color-scheme:dark}}
+:root[data-theme="dark"]{--sky:#0f2219;--card:#183324;--ink:#e4f3e3;--soft:#a5c4a9;--leaf:#8fd07c;--leaf2:#3f8548;--on:#0f2219;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--sky);color:var(--ink);font:18px/1.6 'Times New Roman',Tinos,serif}
+header{text-align:center;padding:40px 20px 0}
+h1,h2,h3{font-family:'Times New Roman',Tinos,serif;margin:0;line-height:1.4}
+h1{font-size:clamp(2rem,9vw,3.4rem);color:var(--leaf)}
+header p,.soft{color:var(--soft)}
+svg{display:block;width:100%;height:200px}
+main{max-width:720px;margin:auto;padding:24px 16px 48px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+button,input,select,textarea{font:inherit;border:2px solid var(--leaf);border-radius:14px;padding:8px 16px;background:var(--card);color:var(--ink)}
+button{cursor:pointer}
+button[aria-pressed="true"],.main{background:var(--leaf);color:var(--on)}
+input,select,textarea{width:100%;margin-top:8px}
+.work,#form,#pform{background:var(--card);border-radius:24px 6px;padding:16px;margin-top:16px;border-bottom:5px solid var(--leaf2)}
+.work img{width:100%;border-radius:14px;margin-bottom:8px}
+.work p{margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+a{color:var(--leaf)}
+footer{text-align:center;padding:24px}
+html{scroll-behavior:smooth}
+svg{height:52vh;min-height:240px}
+section{min-height:65vh;padding-top:48px}
+h2{text-align:center;color:var(--leaf);font-size:2rem}
+section>p{text-align:center}
+.leaf{position:fixed;top:-30px;width:16px;height:16px;background:var(--leaf2);border-radius:0 100%;pointer-events:none;opacity:0}
+@media (prefers-reduced-motion:no-preference){
+.leaf{animation:fall 11s linear infinite}
+.sway{animation:sway 4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:bottom center}
+header{animation:rise 1.2s both}
+.work{opacity:0;transform:translateY(50px) scale(.96);transition:.8s}
+.work.in{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@keyframes fall{10%,85%{opacity:.8}to{transform:translate(90px,105vh) rotate(720deg);opacity:0}}
+@keyframes sway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+body{background:linear-gradient(var(--top),var(--sky) 100vh) var(--sky) no-repeat}
+:root{--top:#7fcf9a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--top:#1f5a3d}}
+:root[data-theme="dark"]{--top:#1f5a3d}
+header,main,footer{position:relative;z-index:1}
+header{min-height:30vh;padding-top:110px}
+.cloud{position:absolute;left:0;width:90px;height:28px;border-radius:30px;background:#fff;opacity:.55;pointer-events:none}
+.cloud::before{content:'';position:absolute;left:20px;top:-18px;width:44px;height:44px;border-radius:50%;background:inherit}
+.bird{position:absolute;left:0;font-size:26px;color:var(--ink);pointer-events:none}
+@media (prefers-reduced-motion:no-preference){.cloud,.bird{animation:drift 30s linear infinite}}
+@keyframes drift{from{transform:translateX(-140px)}to{transform:translateX(100vw)}}
+body{overflow-x:hidden}
+svg{height:clamp(300px,100vw,480px)}
+.tabs{position:relative;display:block;height:190px}
+.tabs button{position:absolute}
+.tabs button:nth-child(1){left:6%;top:14px;rotate:-8deg}
+.tabs button:nth-child(2){left:52%;top:0;rotate:6deg}
+.tabs button:nth-child(3){left:20%;top:100px;rotate:5deg}
+.tabs button:nth-child(4){left:66%;top:125px;rotate:-9deg}
+section h2{width:max-content;max-width:100%;rotate:-7deg;font-size:2.6rem}
+section:nth-of-type(1) h2{margin-left:4%}
+section:nth-of-type(2) h2{margin-left:auto;margin-right:6%;rotate:6deg}
+section:nth-of-type(3) h2{margin-left:24%;rotate:-3deg}
+.work{width:88%;rotate:-2deg}
+.work:nth-of-type(even){margin-left:auto;rotate:2deg}
+section.info{min-height:0}
+.work ol{margin:0;padding-left:20px}
+.work li{margin-bottom:10px}
+:root{--sky:#a9dc9c;--top:#3fae63;--card:#d8f2cc;--ink:#0b2a16;--soft:#1f4a2c;--leaf:#14602e;--leaf2:#2f8f3f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sky:#0c3a1f;--top:#14703c;--card:#135029;--ink:#eafbe6;--soft:#bfe6bb;--leaf:#a4ee83;--leaf2:#4fae4a}}
+:root[data-theme="dark"]{--sky:#0c3a1f;--top:#14703c;--card:#135029;--ink:#eafbe6;--soft:#bfe6bb;--leaf:#a4ee83;--leaf2:#4fae4a}
+:root:root:root{--sky:#d4fcae;--top:#8ff0a0;--card:#f2ffe4;--ink:#0f3d1c;--soft:#2f6138;--leaf:#1c7a32;--leaf2:#5cc94a;--on:#fff;color-scheme:light}
+#profile{display:grid;grid-template-columns:1fr 1.3fr;gap:12px;align-items:center}
+#pic{aspect-ratio:1;border:6px double var(--leaf);background:var(--card);display:grid;place-items:center;rotate:-3deg;overflow:hidden;text-align:center}
+#pic img{width:100%;height:100%;object-fit:cover}
+#pname{font:italic 2.2rem 'Caveat',cursive;margin:0;overflow-wrap:anywhere}
+.wave{color:var(--leaf);white-space:nowrap;overflow:hidden}
+#bio{white-space:pre-line;margin:4px 0}
+#links{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#links a,#links span{background:var(--card);border-radius:6px;padding:6px;text-align:center;font-family:monospace;text-decoration:none}
+#links span{opacity:.6}
+svg.vine{position:fixed;top:0;width:130px;height:150px;pointer-events:none;z-index:6;overflow:visible}
+svg.vine.left{left:-18px}svg.vine.right{right:-18px;scale:-1 1}
+.vine .sway{transform-origin:top center}
+.leaf{z-index:7}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.grid figure{margin:0;background:var(--card);padding:8px 8px 4px;rotate:-2deg;text-align:center}
+.grid figure:nth-child(even){rotate:3deg;translate:0 18px}
+.grid img{width:100%;display:block}
+.covers img{aspect-ratio:1;object-fit:cover}
+.grid label{border:2px dashed var(--leaf);display:grid;place-items:center;aspect-ratio:1;cursor:pointer;text-align:center;padding:8px}
+.grid input{display:none}
+svg.vine{position:absolute}
+body{position:relative}
+body.down .leaf{display:none}
+#banner{grid-template-columns:1fr;max-width:300px;margin:20px auto 0}
+#banner label{aspect-ratio:16/10;background:var(--card);border-radius:14px}
+#banner{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;max-width:360px}
+#banner>*{width:56%;position:relative;translate:none}
+#banner>:nth-child(1){rotate:-9deg}
+#banner>:nth-child(2){rotate:7deg;margin:44px 0 0 -26px}
+#banner>:nth-child(3){rotate:-3deg;margin:-34px 18% 0 0}
+#banner button{position:absolute;top:4px;left:4px;font-size:.75rem;padding:2px 8px}
+#banner{flex-wrap:nowrap;gap:0;max-width:340px}
+#banner>*{width:35%;flex:none;margin:0}
+#banner>*+*{margin-left:-5%}
+#banner>:nth-child(1){rotate:-6deg;margin:0}
+#banner>:nth-child(2){rotate:4deg;margin:12px 0 0 -5%}
+#banner>:nth-child(3){rotate:-3deg;margin:2px 0 0 -5%}
+#banner figure{padding:4px}
+#banner img{aspect-ratio:1;object-fit:cover}
+#banner figcaption{display:none}
+#banner label{aspect-ratio:1;font-size:.85rem}
+#banner{max-width:440px;margin-inline:auto}
+#banner>*{width:38%}
+#banner>*+*{margin-left:-6%}
+#banner>:nth-child(2){margin-left:-6%}
+#banner>:nth-child(3){margin-left:-6%}
+@media (max-width:480px){#banner{margin-inline:-12px}}
+#pname{font:700 1.7rem 'Times New Roman',Tinos,serif}
+#profile svg.twig{width:100%;height:auto;min-height:0;overflow:visible}
+.tabs{height:118px}
+.tabs button:nth-child(1){left:14%;top:8px}
+.tabs button:nth-child(2){left:52%;top:2px}
+.tabs button:nth-child(3){left:26%;top:62px}
+.tabs button:nth-child(4){left:60%;top:66px}
+#edit{margin:0}
+main>p{margin-block:6px}
+#list section:first-child{padding-top:12px}
+#links a,#links span{opacity:1;padding:2px;background-clip:padding-box;border:15px solid transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Crect x='15' y='15' width='90' height='90' rx='10' fill='none' stroke='%236b472c' stroke-width='5'/%3E%3Cg fill='%232f8a3c'%3E%3Cellipse cx='42' cy='8' rx='9' ry='4.5' transform='rotate(-35 42 8)'/%3E%3Cellipse cx='74' cy='112' rx='9' ry='4.5' transform='rotate(35 74 112)'/%3E%3Cellipse cx='8' cy='74' rx='4.5' ry='9' transform='rotate(-35 8 74)'/%3E%3Cellipse cx='112' cy='44' rx='4.5' ry='9' transform='rotate(35 112 44)'/%3E%3Cellipse cx='11' cy='11' rx='10' ry='5' transform='rotate(45 11 11)'/%3E%3Cellipse cx='109' cy='109' rx='10' ry='5' transform='rotate(45 109 109)'/%3E%3C/g%3E%3Cg fill='%2376c24f'%3E%3Cellipse cx='72' cy='22' rx='9' ry='4.5' transform='rotate(35 72 22)'/%3E%3Cellipse cx='46' cy='98' rx='9' ry='4.5' transform='rotate(-35 46 98)'/%3E%3Cellipse cx='22' cy='46' rx='4.5' ry='9' transform='rotate(35 22 46)'/%3E%3Cellipse cx='98' cy='74' rx='4.5' ry='9' transform='rotate(-35 98 74)'/%3E%3Cellipse cx='109' cy='11' rx='10' ry='5' transform='rotate(-45 109 11)'/%3E%3Cellipse cx='11' cy='109' rx='10' ry='5' transform='rotate(-45 11 109)'/%3E%3C/g%3E%3C/svg%3E") 30 round}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:24px;height:auto;max-width:300px;margin:0 auto}
+.tabs button:nth-child(n){position:static;rotate:none}
+.tabs button,#edit{border:2px solid var(--leaf);outline:1px solid var(--leaf);outline-offset:4px;border-radius:10px;padding:10px 16px}
+#edit{display:inline-block;margin:22px 0 34px}
+#list section:first-child{padding-top:44px}
+#edit{rotate:1.5deg;translate:-8px 0}
+.tabs button:nth-child(1){rotate:-3deg;translate:4px -3px}
+.tabs button:nth-child(2){rotate:2deg;translate:-2px 8px}
+.tabs button:nth-child(3){rotate:1.5deg;translate:-6px 2px}
+.tabs button:nth-child(4){rotate:-2.5deg;translate:5px 10px}
+header{min-height:0;padding-top:70px}
+svg#scene{height:clamp(220px,62vw,340px);min-height:0;margin-top:-24px}
+@media (min-width:700px){header{padding-top:36px}svg#scene{height:360px;margin-top:0}}
+@media (min-width:900px){
+main{max-width:960px;padding-inline:32px}
+#banner{max-width:640px}
+#profile{grid-template-columns:300px 1fr;gap:40px}
+#links{grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.tabs{grid-template-columns:repeat(4,1fr);max-width:720px}
+section.info{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
+section.info>h2,section.info>p{grid-column:1/-1}
+section.info:last-of-type>.work{grid-column:1/-1}
+#list section{min-height:0;padding-top:64px}
+#list .work,#form,#pform{max-width:680px;margin-inline:auto}
+}
+</style>
+</head>
+<body>
+<header>
+<h1>[Your Name]’s Garden of Works</h1>
+<p>Music student at Rangsit University · Sound, score and image</p>
+<div class="grid" id="banner"></div>
+</header>
+<svg id="scene" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+<main>
+<div id="profile">
+<div id="pic">Your picture</div>
+<div><h2 id="pname">[Your Name]</h2><svg class="twig" viewBox="0 0 200 40" aria-hidden="true"><g stroke="#6b472c" stroke-width="3" fill="none" stroke-linecap="round"><path d="M4 26Q55 16 105 23T196 16"/><path stroke-width="1.8" d="M55 21L70 9M112 23L128 34M150 20L164 7"/></g><g fill="#2f8a3c"><path d="M70 9Q74-2 88 3Q83 14 70 9"/><path d="M128 34Q141 28 148 37Q136 43 128 34"/><path d="M164 7Q170-3 183 2Q177 12 164 7"/><path d="M30 23Q27 10 14 11Q17 23 30 23"/></g><g fill="#76c24f"><path d="M90 22Q94 10 107 11Q103 23 90 22"/><path d="M46 22Q55 28 52 39Q41 34 46 22"/><path d="M196 16Q191 25 180 24Q184 14 196 16"/></g></svg>
+<p id="bio">Music Composer / Arranger
+Film score and audio engineering
+Learning to tell stories with a camera</p></div>
+<div id="links"></div>
+</div>
+<p style="text-align:center"><button id="edit" hidden>Edit profile</button></p>
+<div id="pform" hidden>
+<input id="pn" placeholder="Name" aria-label="Name">
+<textarea id="pb" rows="4" placeholder="About you" aria-label="About you"></textarea>
+<div id="pl"></div>
+<input id="pf" type="file" accept="image/*" aria-label="Profile picture">
+<p><button class="main" id="psave">Save profile</button> <button id="pcancel">Cancel</button></p>
+</div>
+<div class="tabs" id="tabs"></div>
+<p id="status" class="soft" style="text-align:center">Watering the works…</p>
+<div id="list"></div>
+<p style="text-align:center"><button class="main" id="add" hidden>+ Add work</button></p>
+<div id="form" hidden>
+<h3>Plant a new work</h3>
+<select id="cat" aria-label="Category"></select>
+<input id="t" placeholder="Title" aria-label="Title">
+<textarea id="d" rows="3" placeholder="Description" aria-label="Description"></textarea>
+<input id="u" placeholder="YouTube or other link (optional)" aria-label="Link">
+<input id="f" type="file" accept="image/*" aria-label="Picture">
+<p><button class="main" id="save">Save</button> <button id="cancel">Cancel</button></p>
+</div>
+<section class="info">
+<h2>Commissions</h2>
+<div class="work in"><h3>Original score</h3><p>Music for short films, games and videos.
+From [price] · [delivery time]</p></div>
+<div class="work in"><h3>Arrangement</h3><p>A new version of a song in the style you ask for.
+From [price] · [delivery time]</p></div>
+<div class="work in"><h3>Audio work</h3><p>Editing, mixing and clean-up.
+From [price] · [delivery time]</p></div>
+<p>To order: send your brief, references, deadline and budget to [your email].</p>
+</section>
+<section class="info">
+<h2>Terms of Service</h2>
+<div class="work in"><ol>
+<li>Work starts after the brief and price are agreed and a 50% deposit is paid. The rest is due before final files are sent.</li>
+<li>Two rounds of revisions are included. More revisions or a changed brief cost extra.</li>
+<li>If the client cancels, the deposit covers work already done and is not refunded. If I cancel, the deposit is returned in full.</li>
+<li>The client may use the work for the agreed project. Other uses, resale or commercial use need written agreement. Copyright stays with me unless agreed otherwise.</li>
+<li>Please credit me. I may show the work in my portfolio after it is released.</li>
+<li>Clients must have permission for any material they send. For covers and arrangements, licences for the original song are the client’s responsibility.</li>
+</ol></div>
+</section>
+</main>
+<footer class="soft">Contact: [your email]</footer>
+<script>
+const $=id=>document.getElementById(id);
+const el=(tag,text,parent)=>{const e=document.createElement(tag);if(text)e.textContent=text;parent&&parent.append(e);return e};
+
+let s='<circle cx="335" cy="45" r="24" fill="#f4d96b"/><path d="M0 150Q100 95 210 140T400 125V200H0Z" fill="#8cc474"/>';
+let seed=7;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const greens=['#1f6b34','#2f8a3c','#4aa843','#76c24f','#a4d65e'];
+const leafAt=(x,y,k)=>`<path transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${R()*360|0}) scale(${k})" d="M0 0Q5-5 11 0Q5 5 0 0Z" fill="${greens[R()*5|0]}"/>`;
+function branch(x,y,a,len,w,d){
+ const x2=x+Math.sin(a)*len,y2=y-Math.cos(a)*len;
+ let o=`<path d="M${x} ${y}Q${(x+x2)/2+(R()-.5)*8} ${(y+y2)/2} ${x2} ${y2}" stroke="#6b472c" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
+ if(d>0)return o+branch(x2,y2,a-.35-R()*.35,len*.76,w*.66,d-1)+branch(x2,y2,a+.35+R()*.35,len*.76,w*.66,d-1);
+ let l='';for(let i=0;i<14;i++)l+=leafAt(x2+(R()-.5)*30,y2+(R()-.5)*26,.6+R()*.6);
+ return o+`<g class="sway" style="animation-delay:-${(R()*4).toFixed(1)}s">${l}</g>`;
+}
+[[45,182,34,9],[355,184,36,10],[125,186,40,11],[282,190,30,8],[205,172,17,4]].forEach(([x,y,len,w])=>s+=branch(x,y,(R()-.5)*.25,len,w,4));
+s+='<path d="M0 175Q130 150 260 176T400 165V200H0Z" fill="#4f9a46"/>';
+for(let x=0;x<400;x+=6){const h=12+(x*7)%17;s+=`<path class="sway" style="animation-delay:-${x%23/5}s" d="M${x} 200Q${x+2} ${200-h} ${x+(x%12?8:-3)} ${200-h-8}Q${x+5} ${200-h} ${x+7} 200Z" fill="${x%18?'#3b8a3e':'#69b356'}"/>`}
+{const sun=s.match(/<circle cx="335"[^>]*>/)[0];
+ $('scene').innerHTML=sun+'<g id="land">'+s.replace(sun,'')+'</g>'+[-1200,-800,-400,400,800,1200].map(x=>`<use href="#land" x="${x}"/>`).join('');
+ const mq=matchMedia('(min-width:700px)'),fit=()=>$('scene').setAttribute('preserveAspectRatio',mq.matches?'xMidYMax meet':'xMidYMax slice');
+ mq.addEventListener('change',fit);fit();}
+for(const side of ['left','right']){
+ let o='';for(let i=0;i<4;i++){let l='';const len=130-i*25;for(let j=0;j<22;j++){const t=R();l+=leafAt(i*30+t*25+(R()-.5)*16,t*len,1+R()*.8)}
+ o+=`<path d="M${i*30} 0Q${i*30+5} ${len/2} ${i*30+25} ${len}" stroke="#2f6b2c" fill="none"/>`.replace('','')+`<g class="sway" style="animation-delay:-${i}s">${l}</g>`}
+ document.body.insertAdjacentHTML('beforeend',`<svg class="vine ${side}" viewBox="0 0 130 150" aria-hidden="true">${o}</svg>`);
+}
+
+const cats={all:'All',music:'Music',audio:'Audio',film:'Film'};
+let current='all',works=[],db,assets,armed;
+for(const [k,v] of Object.entries(cats)){
+ const b=el('button',v,$('tabs'));b.dataset.k=k;
+ b.onclick=()=>{current=k;($('s-'+k)||$('list')).scrollIntoView()};
+ if(k!=='all')el('option',v,$('cat')).value=k;
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')));
+[[30,0,1],[75,12,.7],[240,22,.9],[300,6,.6]].forEach(([top,delay,k])=>{const c=el('span','',document.body);c.className='cloud';c.style.cssText=`top:${top}px;animation-delay:-${delay}s;scale:${k}`});
+[[55,4],[72,6],[215,19]].forEach(([top,delay])=>{const b=el('span','︵︵',document.body);b.className='bird';b.style.cssText=`top:${top}px;animation-delay:-${delay}s`});
+for(let i=0;i<9;i++){const l=el('span','',document.body);l.className='leaf';l.style.left=i*11+'%';l.style.animationDelay=(i*37%11)+'s'}
+function render(){
+ $('list').textContent='';
+ if(db)$('status').textContent='';
+ const secs={};
+ for(const k of Object.keys(cats).slice(1)){
+  const sec=secs[k]=el('section','',$('list'));sec.id='s-'+k;el('h2',cats[k],sec);
+  if(db&&!works.some(w=>w.cat===k))el('p','Waiting for the first seedling',sec).className='soft';
+ }
+ for(const w of works){
+  const card=el('div','',secs[w.cat]||$('list'));card.className='work';io.observe(card);
+  if(w.img){const i=el('img','',card);i.src=w.img;i.alt=w.title}
+  el('h3',w.title,card);el('p',cats[w.cat],card).className='soft';el('p',w.desc,card);
+  if(/^https:\/\//.test(w.url||'')){const a=el('a',/^https:\/\/((www|m|music)\.)?(youtube\.com|youtu\.be)\//.test(w.url)?'▶ Watch on YouTube':'Open work',el('p','',card));a.href=w.url;a.target='_blank';a.rel='noopener'}
+  if(assets){const x=el('button',armed===w.id?'Tap again to delete':'Delete',card);
+   x.onclick=async()=>{if(armed!==w.id){armed=w.id;return render()}
+    try{await db.doc('works/'+w.id).delete()}catch(e){$('status').textContent='Could not delete. Try again.'}}}
+ }
+}
+$('add').onclick=()=>{$('form').hidden=false;if(current!=='all')$('cat').value=current;$('form').scrollIntoView()};
+$('cancel').onclick=()=>$('form').hidden=true;
+$('save').onclick=async()=>{
+ const title=$('t').value.trim();
+ if(!title){$('t').placeholder='Please enter a title';return $('t').focus()}
+ $('save').disabled=true;$('save').textContent='Saving…';
+ try{
+  const file=$('f').files[0];
+  const img=file?(await assets.upload(file)).id:'';
+  await db.collection('works').doc(String(Date.now())).set({title,cat:$('cat').value,desc:$('d').value.trim(),url:$('u').value.trim().replace(/^(http:\/\/)?(?=(www\.|m\.)?(youtube\.com|youtu\.be)\/)/,'https://').replace(/^http:/,'https:'),img});
+  ['t','d','u','f'].forEach(i=>$(i).value='');$('form').hidden=true;
+ }catch(e){$('status').textContent='Could not save. Try again.';$('status').scrollIntoView()}
+ $('save').disabled=false;$('save').textContent='Save';
+};
+const nets=['YouTube','X','Spotify','Instagram','Apple Music','Bandcamp'];
+let prof={},ready=false;
+nets.forEach((n,i)=>{const x=el('input','',$('pl'));x.id='l'+i;x.placeholder=n+' link';x.setAttribute('aria-label',n+' link')});
+function showProfile(){
+ if(prof.name){$('pname').textContent=prof.name;document.querySelector('h1').textContent=prof.name+'’s Garden of Works'}
+ if(prof.bio)$('bio').textContent=prof.bio;
+ if(prof.img){$('pic').textContent='';const i=el('img','',$('pic'));i.src=prof.img;i.alt='Profile picture'}
+ $('links').textContent='';
+ nets.forEach((n,i)=>{const u=(prof.links||[])[i]||'';
+  if(/^https:\/\//.test(u)){const a=el('a',n,$('links'));a.href=u;a.target='_blank';a.rel='noopener'}else el('span',n,$('links'))});
+ [...$('links').children].forEach((b,i)=>{
+  let s=(i+1)*48271;const r=n=>(s=(s*16807)%2147483647)/2147483647*n;r(1);r(1);
+  let o=`<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><path d='M${10+r(8)} ${12+r(8)}Q${40+r(40)} ${6+r(18)} ${104+r(10)} ${11+r(8)}Q${98+r(18)} ${40+r(40)} ${104+r(8)} ${102+r(10)}Q${40+r(40)} ${98+r(18)} ${11+r(8)} ${104+r(8)}Q${6+r(16)} ${40+r(40)} ${14+r(6)} ${7+r(6)}' fill='none' stroke='#6b472c' stroke-width='${3+r(3)}' stroke-linecap='round'/>`;
+  for(let k=0;k<7+i%3*2;k++){const t=12+r(96),e=(k+i)%4,q=8+r(12),x=e==0||e==2?t:e==1?120-q:q,y=e==1||e==3?t:e==2?120-q:q,a=r(360)|0;
+   o+=`<path transform='translate(${x} ${y}) rotate(${a}) scale(${.8+r(.8)})' d='M-9 0Q0-8 9 0Q0 7-9 0Z' fill='${['#1f6b34','#2f8a3c','#76c24f','#a4d65e'][r(4)|0]}'/>`}
+  b.style.borderImageSource=`url("data:image/svg+xml,${encodeURIComponent(o+'</svg>')}")`;
+  b.style.borderImageRepeat='stretch';
+  b.style.rotate=(r(7)-3.5)+'deg';
+ });
+}
+$('edit').onclick=()=>{if(!ready)return;$('pn').value=prof.name||'';$('pb').value=prof.bio||$('bio').textContent;nets.forEach((n,i)=>$('l'+i).value=(prof.links||[])[i]||'');$('pform').hidden=false};
+$('pcancel').onclick=()=>$('pform').hidden=true;
+$('psave').onclick=async()=>{
+ $('psave').disabled=true;
+ try{
+  const f=$('pf').files[0],img=f?(await assets.upload(f)).id:prof.img||'';
+  const links=nets.map((n,i)=>{const v=$('l'+i).value.trim();return v&&(/^https?:\/\//.test(v)?v.replace(/^http:/,'https:'):'https://'+v)});
+  await db.doc('profile/main').set({name:$('pn').value.trim(),bio:$('pb').value.trim(),img,links});
+  $('pform').hidden=true;$('pf').value='';
+ }catch(e){$('psave').textContent='Could not save. Try again.'}
+ $('psave').disabled=false;
+};
+const boxes={banner:'+ Add a picture'};
+addEventListener('scroll',()=>document.body.classList.toggle('down',scrollY>innerHeight*.6),{passive:true});
+let pics=[];
+function showPics(){
+ for(const [k,label] of Object.entries(boxes)){
+  const g=$(k);g.textContent='';
+  for(const w of pics.filter(w=>w.kind===k)){
+   const fig=el('figure','',g),i=el('img','',fig);i.src=w.img;i.alt=w.caption||'';el('figcaption',w.caption,fig);
+   if(assets){const x=el('button','Delete',fig);x.onclick=async()=>{if(x.textContent==='Delete')return x.textContent='Tap again';try{await db.doc('photos/'+w.id).delete()}catch(e){x.textContent='Failed'}}}
+  }
+  if(assets&&db&&!(k==='banner'&&g.children.length>=3)){const l=el('label',label,g),f=el('input','',l);f.type='file';f.accept='image/*';
+   f.onchange=async()=>{const file=f.files[0];if(!file)return;l.firstChild.textContent='Uploading…';
+    try{const img=(await assets.upload(file)).id;await db.collection('photos').doc(String(Date.now())).set({kind:k,img,caption:file.name.replace(/\.[^.]+$/,'')})}catch(e){l.firstChild.textContent='Upload failed'}}}
+  else if(!g.children.length&&k!=='banner')el('p','Coming soon',g);
+ }
+}
+showProfile();
+render();
+showPics();
+// edit your text, links and works here
+db=true;
+prof={
+ "name": "CURIOCITY",
+ "bio": "Music Composer / Arranger\nFilm score and audio engineering\nLearning to tell stories with a camera",
+ "img": "profile.jpg",
+ "links": [
+  "",
+  "",
+  "",
+  "",
+  "",
+  ""
+ ]
+};
+pics=[{"kind": "banner", "img": "photo1.jpg", "caption": ""}, {"kind": "banner", "img": "photo2.jpg", "caption": ""}, {"kind": "banner", "img": "photo3.jpg", "caption": ""}];
+works=[];
+addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG')return;const n={jpg:'jpeg',jpeg:'png'}[i.src.split('.').pop()];if(n)i.src=i.src.replace(/\w+$/,n)},true);
+showProfile();render();showPics();
+</script>
+</body>
+</html>
