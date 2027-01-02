@@ -364,15 +364,14 @@ works=[];
 addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG')return;const n={jpg:'jpeg',jpeg:'png'}[i.src.split('.').pop()];if(n)i.src=i.src.replace(/\w+$/,n)},true);
 showProfile();render();showPics();
 </script>
-</body>
- <audio id="bgm" src="bgm.mp3" loop preload="none"></audio>
-<button id="bgmbtn" style="position:fixed;right:16px;bottom:16px;z-index:20">♪ Play music</button>
+<audio id="bgm" src="bgm.mp3" loop preload="none"></audio>
+<button id="bgmbtn" style="position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20">♪ Play music</button>
 <script>
-const bgm = document.getElementById('bgm');
-const btn = document.getElementById('bgmbtn');
-bgm.volume = 0.4;
-btn.onclick = () => bgm.paused ? bgm.play() : bgm.pause();
-bgm.onplay = () => btn.textContent = '❚❚ Pause';
-bgm.onpause = () => btn.textContent = '♪ Play music';
+const bgm=document.getElementById('bgm'),bb=document.getElementById('bgmbtn');
+bgm.volume=0.4;
+bb.onclick=()=>bgm.paused?bgm.play().catch(()=>bb.textContent='bgm.mp3 not found'):bgm.pause();
+bgm.onplay=()=>bb.textContent='❚❚ Pause';
+bgm.onpause=()=>bb.textContent='♪ Play music';
 </script>
+</body>
 </html>
