@@ -365,4 +365,14 @@ addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG')return;const 
 showProfile();render();showPics();
 </script>
 </body>
+ <audio id="bgm" src="bgm.mp3" loop preload="none"></audio>
+<button id="bgmbtn" style="position:fixed;right:16px;bottom:16px;z-index:20">♪ Play music</button>
+<script>
+const bgm = document.getElementById('bgm');
+const btn = document.getElementById('bgmbtn');
+bgm.volume = 0.4;
+btn.onclick = () => bgm.paused ? bgm.play() : bgm.pause();
+bgm.onplay = () => btn.textContent = '❚❚ Pause';
+bgm.onpause = () => btn.textContent = '♪ Play music';
+</script>
 </html>
